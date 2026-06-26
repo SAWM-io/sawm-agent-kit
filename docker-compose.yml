@@ -1,0 +1,21 @@
+services:
+  # Your local model, served as an OpenAI-compatible API (nothing to install but Docker).
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+    restart: unless-stopped
+
+  # Your agent: local model (ollama) <-> SAWM tools (Mode A).
+  agent:
+    build: .
+    env_file: .env
+    environment:
+      - MODEL_BASE_URL=http://ollama:11434/v1
+    depends_on:
+      - ollama
+
+volumes:
+  ollama:

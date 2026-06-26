@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: SAWM developer docs
+    url: https://sawm.io/developers
+    about: How Mode A / Mode B, the tools, and the trust system work.
+  - name: Email the team
+    url: mailto:dev@sawm.io
+    about: For account, key, or onboarding questions (not bugs).
